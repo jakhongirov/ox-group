@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  role Role
+  otp String?
+  companyId Int?
+  company Company? @relation(fields: [companyId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Company {
+  id Int @id @default(autoincrement())
+  subdomain String @unique
+  token String
+  ownerId Int
+  users User[]
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  admin
+  manager
+}
